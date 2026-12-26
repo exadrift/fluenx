@@ -1,0 +1,9 @@
+# fluenx server configuration.
+#
+# At runtime the server looks for this file at /etc/fluenx/config.yaml
+# first (e.g. a Kubernetes ConfigMap or a Docker volume mount), then falls
+# back to config.yaml in the working directory. This file is excluded from
+# the Docker build context (.dockerignore) and is never baked into the image.
+
+# HTTP port the server listens on (defaults to 8090).
+port: 8090

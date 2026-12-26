@@ -1,0 +1,16 @@
+apiVersion: v2
+name: fluenx
+description: A Helm chart for fluenx, a spoken language fluency trainer.
+type: application
+version: 0.1.0
+appVersion: "v0.0.1"
+
+# The chart bundles two sub-charts that live in charts/ and are shipped
+# alongside this chart, so no `helm dependency` step is required:
+#   - frontend: the SvelteKit web UI served by nginx
+#   - backend:  the Go API server, configured via a ConfigMap
+dependencies:
+  - name: frontend
+    version: 0.1.0
+  - name: backend
+    version: 0.1.0

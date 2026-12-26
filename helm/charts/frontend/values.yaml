@@ -1,0 +1,36 @@
+# Default values for the fluenx frontend sub-chart.
+# These can be overridden from the parent chart, e.g.:
+#
+# frontend:
+#   replicas: 3
+
+# Number of frontend pods to run.
+replicas: 1
+
+image:
+  # Image built by frontend/Taskfile.yml and published on Docker Hub.
+  repository: exadrift/fluenx-frontend
+  # Image tag. Defaults to the chart's appVersion when empty.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Secrets used to pull the image, e.g:
+#   - name: regcred
+imagePullSecrets: []
+
+# Annotations added to the frontend pods.
+podAnnotations: {}
+
+service:
+  # Kubernetes service type (ClusterIP, NodePort, LoadBalancer, ...).
+  type: ClusterIP
+  # Port the service exposes. The nginx container always listens on 80.
+  port: 80
+  # Annotations added to the service.
+  annotations: {}
+
+# Resource requests/limits for the container, e.g:
+#   requests:
+#     cpu: 10m
+#     memory: 32Mi
+resources: {}
