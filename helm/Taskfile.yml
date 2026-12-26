@@ -28,7 +28,6 @@ tasks:
     desc: Nothing to do here
     cmds:
       - helm package .
-      - ls -la
 
   publish:
     desc: Publish helm chart to OCI registry
