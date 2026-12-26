@@ -75,8 +75,7 @@ jobs:
       - if: ${{ steps.is-default.outputs.is-default == 'true' }}
         name: publish docker images
         run: |
-          VERSION=${{ steps.versioning.outputs.version }} ../make-script publish
-          VERSION=${{ steps.versioning.outputs.version-major }} ../make-script publish
+          VERSION=${{ steps.versioning.outputs.version }} task publish
 
       - if: ${{ steps.is-default.outputs.is-default == 'true' }}
         uses: exadrift/github-actions/release@release-v1
