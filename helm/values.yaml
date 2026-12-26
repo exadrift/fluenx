@@ -8,7 +8,7 @@
 # frontend:
 #   replicas: 3
 #   image:
-#     tag: v0.0.2
+#     tag: 0.0.1
 #
 # backend:
 #   replicas: 2

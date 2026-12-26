@@ -3,7 +3,7 @@ name: fluenx
 description: A Helm chart for fluenx, a spoken language fluency trainer.
 type: application
 version: 0.1.0
-appVersion: "v0.0.1"
+appVersion: "0.0.1"
 
 # The chart bundles two sub-charts that live in charts/ and are shipped
 # alongside this chart, so no `helm dependency` step is required:
