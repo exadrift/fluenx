@@ -13,6 +13,10 @@ vars:
     sh: echo "${IMAGE:-exadrift/fluenx-server}"
 
 tasks:
+  setup:
+    cmds:
+      - echo "nothing to do"
+
   build:docker:
     desc: Build the server Docker image (tagged with VERSION, defaults to "dev")
     cmds:
