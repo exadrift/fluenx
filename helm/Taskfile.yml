@@ -10,6 +10,10 @@ vars:
     sh: echo "${VERSION:-dev}"
 
 tasks:
+  setup:
+    cmds:
+      - echo "nothing to do"
+
   lint:check:
     desc: Lint the helm chart (no-op, no linting is configured yet)
     cmds:

@@ -18,6 +18,10 @@ tasks:
     cmds:
       - docker build -t "{{.IMAGE}}:{{.VERSION}}" "{{.TASKFILE_DIR}}"
 
+  setup:
+    cmds:
+      - npm install
+
   build:
     deps:
       - build:docker

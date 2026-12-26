@@ -53,6 +53,9 @@ jobs:
           working-directory: ${{ matrix.item.path }}
           tag-prefix: ${{ matrix.item.name }}-
 
+      - name: setup
+        run: task setup
+
       - name: perform lint check
         run: task lint:check
 
