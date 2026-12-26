@@ -18,10 +18,14 @@ tasks:
     cmds:
       - docker build -t "{{.IMAGE}}:{{.VERSION}}" "{{.TASKFILE_DIR}}"
 
+  build:
+    deps:
+      - build:docker
+
   publish:
     desc: Build and push the server Docker image (tagged with VERSION, defaults to "dev")
     deps:
-      - build:docker
+      - build
     cmds:
       - docker push "{{.IMAGE}}:{{.VERSION}}"
 

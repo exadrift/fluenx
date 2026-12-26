@@ -20,7 +20,7 @@ tasks:
     cmds:
       - echo "no helm chart tests to run, skipping"
 
-  build:docker:
+  build:
     desc: Nothing to do here
     cmds:
       - helm package .
@@ -29,7 +29,7 @@ tasks:
   publish:
     desc: Publish helm chart to OCI registry
     deps:
-      - build:docker
+      - build
     cmds:
       - echo "${{ secrets.DOCKER_API_KEY }}" helm registry login registry-1.docker.io -u ${{ secrets.DOCKER_USERNAME }}
       - helm push fluenx-{{.VERSION}}.tgz oci://registry-1.docker.io/${{ secrets.DOCKER_USERNAME }}
