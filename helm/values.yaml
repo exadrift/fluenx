@@ -1,0 +1,20 @@
+# Default values for fluenx.
+#
+# The chart bundles two sub-charts, frontend and backend, whose values are
+# nested under the `frontend:` and `backend:` keys below. Every option
+# documented in the sub-charts' own values.yaml files can be set here,
+# for example:
+#
+# frontend:
+#   replicas: 3
+#   image:
+#     tag: 0.0.1
+#
+# backend:
+#   replicas: 2
+#   # Everything under backend.config is rendered as the content of the
+#   # backend's config.yaml (Helm merges maps key by key with the sub-chart's
+#   # defaults):
+#   config:
+#     port: 9090
+#   port: 9090

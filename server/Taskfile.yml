@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+# Global build arguments for the tasks below. Each value is read from the
+# environment first, so it can be passed via the shell (e.g.
+# `VERSION=1.2.3 task publish`), falling back to the default in the `sh`
+# command. CLI variables take precedence over both, e.g.
+# `task build:docker VERSION=1.2.3`.
+vars:
+  VERSION:
+    sh: echo "${VERSION:-dev}"
+  IMAGE:
+    sh: echo "${IMAGE:-exadrift/fluenx-server}"
+
+tasks:
+  setup:
+    cmds:
+      - echo "nothing to do"
+
+  build:docker:
+    desc: Build the server Docker image (tagged with VERSION, defaults to "dev")
+    cmds:
+      - docker build -t "{{.IMAGE}}:{{.VERSION}}" "{{.TASKFILE_DIR}}"
+
+  build:
+    deps:
+      - build:docker
+
+  publish:
+    desc: Build and push the server Docker image (tagged with VERSION, defaults to "dev")
+    deps:
+      - build
+    cmds:
+      - docker push "{{.IMAGE}}:{{.VERSION}}"
+
+  run:
+    desc: Run the server locally (go run)
+    cmds:
+      - go run .
+
+  lint:check:
+    desc: Lint the Go code with golangci-lint
+    cmds:
+      - docker run -t --rm -v $(pwd):/app -w /app golangci/golangci-lint:v2.16.0 golangci-lint run
+
+  test:
+    desc: Run the Go tests with go test
+    cmds:
+      - go test ./...

@@ -1,0 +1,7 @@
+.git
+Dockerfile
+.dockerignore
+*.md
+fluenx-server
+# Server config is mounted at runtime, never baked into the image.
+config.yaml

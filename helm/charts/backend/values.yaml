@@ -1,0 +1,48 @@
+# Default values for the fluenx backend sub-chart.
+# These can be overridden from the parent chart, e.g.:
+#
+# backend:
+#   replicas: 2
+
+# Number of backend pods to run.
+replicas: 1
+
+image:
+  # Image built by server/Taskfile.yml and published on Docker Hub.
+  repository: exadrift/fluenx-server
+  # Image tag. Defaults to the chart's appVersion when empty.
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Secrets used to pull the image, e.g:
+#   - name: regcred
+imagePullSecrets: []
+
+# Annotations added to the backend pods.
+podAnnotations: {}
+
+# Port the server listens on and the service exposes. The server reads its
+# listen port from its config file (see "config" below), so keep this in
+# sync with the "port" setting there.
+port: 8090
+
+service:
+  # Kubernetes service type (ClusterIP, NodePort, LoadBalancer, ...).
+  type: ClusterIP
+  port: 8090
+  # Annotations added to the service.
+  annotations: {}
+
+# The server's configuration. Everything under this map is rendered as the
+# content of the ConfigMap's config.yaml key, which is mounted at
+# /etc/fluenx, where the server looks for config.yaml at startup (note that
+# Helm merges maps key by key when overriding from a parent chart or a -f
+# values file).
+config:
+  port: 8090
+
+# Resource requests/limits for the container, e.g:
+#   requests:
+#     cpu: 10m
+#     memory: 32Mi
+resources: {}

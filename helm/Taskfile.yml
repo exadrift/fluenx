@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+# The helm chart has no tests or dedicated linting configured yet, so these
+# tasks are no-ops that keep the `task test` / `task lint:check` interface
+# consistent with the other project directories.
+
+vars:
+  VERSION:
+    sh: echo "${VERSION:-dev}"
+
+tasks:
+  setup:
+    cmds:
+      - echo "nothing to do"
+
+  lint:check:
+    desc: Lint the helm chart (no-op, no linting is configured yet)
+    cmds:
+      - echo "no helm chart lint configured, skipping"
+
+  test:
+    desc: Run the helm chart tests (no-op, no tests are configured yet)
+    cmds:
+      - echo "no helm chart tests to run, skipping"
+
+  build:
+    desc: Nothing to do here
+    cmds:
+      - helm package .
+
+  publish:
+    desc: Publish helm chart to OCI registry
+    deps:
+      - build
+    cmds:
+      - echo "${{ secrets.DOCKER_API_KEY }}" helm registry login registry-1.docker.io -u ${{ secrets.DOCKER_USERNAME }}
+      - helm push fluenx-{{.VERSION}}.tgz oci://registry-1.docker.io/${{ secrets.DOCKER_USERNAME }}
