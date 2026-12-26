@@ -20,8 +20,6 @@ jobs:
     steps:
       - id: get-changed-dirs
         uses: exadrift/github-actions/changed-dirs@changed-dirs-v1
-        with:
-          exclude-prefix: he
 
   continuous-integration:
     name: ${{ matrix.item.name }} - continuous integration
@@ -53,7 +51,7 @@ jobs:
         with:
           # not covered by run.working-directory
           working-directory: ${{ matrix.item.path }}
-          tag-prefix: v${{ matrix.item.name }}-
+          tag-prefix: ${{ matrix.item.name }}-
 
       - name: perform lint check
         run: task lint:check
