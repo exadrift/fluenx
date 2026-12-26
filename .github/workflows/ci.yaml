@@ -79,6 +79,9 @@ jobs:
 
       - if: ${{ steps.is-default.outputs.is-default == 'true' }}
         uses: exadrift/github-actions/release@release-v1
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_API_KEY: ${{ secrets.DOCKER_API_KEY }}
         with:
           working-directory: ${{ matrix.item.path }}
           tags: ${{ matrix.item.name }}-${{ steps.versioning.outputs.version }}
