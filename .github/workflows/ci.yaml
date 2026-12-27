@@ -85,8 +85,7 @@ jobs:
         with:
           working-directory: ${{ matrix.item.path }}
           tags: ${{ matrix.item.name }}-${{ steps.versioning.outputs.version }}
-          binary-paths: bin/${{ matrix.item.name }}-linux-amd64,bin/${{ matrix.item.name }}-darwin-amd64,bin/${{ matrix.item.name }}-darwin-arm64
-          description: release of ${{ matrix.item.name }} tool
+          description: release of ${{ matrix.item.name }}
 
   update-base-tag:
     runs-on: ubuntu-26.04
