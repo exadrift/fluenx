@@ -74,6 +74,9 @@ jobs:
 
       - if: ${{ steps.is-default.outputs.is-default == 'true' }}
         name: publish docker images
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          DOCKER_API_KEY: ${{ secrets.DOCKER_API_KEY }}
         run: |
           VERSION=${{ steps.versioning.outputs.version }} task publish
 

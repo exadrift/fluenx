@@ -34,5 +34,5 @@ tasks:
     deps:
       - build
     cmds:
-      - echo "${{ secrets.DOCKER_API_KEY }}" helm registry login registry-1.docker.io -u ${{ secrets.DOCKER_USERNAME }}
-      - helm push fluenx-{{.VERSION}}.tgz oci://registry-1.docker.io/${{ secrets.DOCKER_USERNAME }}
+      - echo "$DOCKER_API_KEY" | helm registry login registry-1.docker.io -u $DOCKER_USERNAME
+      - helm push fluenx-{{.VERSION}}.tgz oci://registry-1.docker.io/$DOCKER_USERNAME
