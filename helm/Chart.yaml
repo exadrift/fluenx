@@ -2,7 +2,7 @@ apiVersion: v2
 name: fluenx
 description: A Helm chart for fluenx, a spoken language fluency trainer.
 type: application
-version: 0.1.0
+version: 0.1.1
 appVersion: "0.0.1"
 
 # The chart bundles two sub-charts that live in charts/ and are shipped
